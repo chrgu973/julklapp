@@ -62,7 +62,11 @@ p.rule{margin:0 auto;max-width:60ch;text-align:center}
 @keyframes drop{0%{transform:translateY(-60px) rotate(-20deg) scale(.4);opacity:0}70%{transform:translateY(6px)}100%{transform:none;opacity:1}}
 .over h2{font-family:"Mountains of Christmas",cursive;font-size:clamp(34px,7vw,50px);margin:0 0 6px;line-height:1.05}
 .over p{margin:0 0 14px;font-size:18px}
-.hint{font-size:clamp(20px,4.5vw,26px)!important;font-weight:700;color:#fff;background:var(--red);border-radius:14px;padding:10px 16px;margin:4px auto 12px!important;max-width:30ch;box-shadow:0 0 0 3px var(--gold);animation:fade .5s 1s backwards}
+.hint{margin:4px auto 14px;animation:fade .6s 1.2s backwards}
+.hint span{display:block;font-size:15px;letter-spacing:.02em;opacity:.85;margin-bottom:6px}
+.plate{display:inline-flex;align-items:stretch;background:#fff;color:#111;border:3px solid #111;border-radius:8px;overflow:hidden;box-shadow:0 0 0 3px var(--gold),0 8px 20px rgba(0,0,0,.4)}
+.plate i{font-style:normal;background:#003399;color:#fff;font:700 18px/1 Arial,sans-serif;display:grid;place-items:end center;padding:0 7px 7px;width:32px;background-image:radial-gradient(circle at 50% 30%,#ffcc00 0 2px,transparent 3px)}
+.plate b{font:700 clamp(30px,8vw,44px)/1 "Arial Narrow",Arial,sans-serif;padding:6px 16px;letter-spacing:.06em;white-space:nowrap}
 .stars{font-size:40px;letter-spacing:6px;color:var(--gold)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .over button{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--gold);color:#3a1d00;cursor:pointer}
@@ -106,7 +110,7 @@ p.rule{margin:0 auto;max-width:60ch;text-align:center}
 
 <script>
 {
-const N=4,HELP_EVERY=5,MESSAGE='GOD JUL',HINT='Er julklapp väntar på er ute i bilen.';
+const N=4,HELP_EVERY=5,MESSAGE='GOD JUL',PLATE='XXX 999';
 const $=i=>document.getElementById(i),grid=$('grid');
 let s={b:[],start:[],c:0,opt:0,won:false,lost:false,hard:true,fails:0,helpTaken:false,sound:true};
 
@@ -140,7 +144,7 @@ function overlay(){
     o.classList.add('on','win');
     const extra=s.c-s.opt,st=extra<=0?3:extra<=4?2:1;
     body.innerHTML=`<div class="msg" aria-label="${MESSAGE}">${[...MESSAGE].map((ch,i)=>ch===' '?'<span style="width:.35em"></span>':`<span style="animation-delay:${i*.12}s">${ch}</span>`).join('')}</div>
-      <p class="hint">${HINT}</p>
+      <div class="hint"><span>Ledtråd</span><div class="plate" aria-label="Registreringsskylt ${PLATE}"><i>S</i><b>${PLATE}</b></div></div>
       <div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
       <p>${s.hard?`Klarat i svårt läge på ${s.c} klick!`:extra<=0?`Perfekt – ${s.c} klick, minsta möjliga.`:`${s.c} klick. Bästa möjliga var ${s.opt}.`}</p>
       <div class="btns"><button id="again">Spela igen</button></div>`;
