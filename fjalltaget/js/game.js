@@ -48,7 +48,7 @@ const CAR_GAP = 0.72;      // distance between car centres (cells)
 // their own save, so they never mix with the real levels. Without the file ?test does nothing.
 const TEST_MODE = typeof TEST_LEVELS !== 'undefined';
 if (TEST_MODE) LEVELS.splice(0, LEVELS.length, ...TEST_LEVELS);
-const SAVE_KEY = 'julklapp-rusning-v1'; // own save: this page shares its origin with trainy
+const SAVE_KEY = 'julklapp-tag-v1'; // own save: this page shares its origin with trainy
 
 // ---------- Track geometry ----------
 // straight o: 0 = N-S, 1 = E-W. curve o: connects side o and side o+1. cross: both straights.
@@ -104,9 +104,9 @@ const THEMES = {
     tree: 'dome', rock: ['#e6e6ec', '#a5a6b1', '#575864'], hill: ['#e2e3e8', '#b3b4bf', '#717381'], bush: ['#8c8e9a', '#c9cad2'], air: [], page: 'moon' },
   // Storstaden at dusk: paved squares, rocks are buildings (roofs seen from above, lit
   // skylights), trees are street trees in iron grates, water is a canal
-  city: { ground: ['#eef2f6', '#c9d3dc'], blades: ['rgba(120,140,160,.3)', 'rgba(255,255,255,.9)'], specks: true, paving: true, dusk: true, snow: true, xmas: true,
-    water: ['#3f7f95', '#24546a'], bank: '#d9d2c6', canopy: ['#5fae6a', '#1f6b3f', '#0d3b22'], high: 'rgba(255,245,230,.3)', bevel: ['rgba(255,250,240,.75)', 'rgba(60,50,45,.45)'],
-    tree: 'spruce', rock: ROCK_GREY, hill: ['#ffffff', '#e3ecf4', '#9fb3c4'], bush: ['#f4f8fb', '#ffffff'], air: ['snow'], page: 'winter' },
+  city: { ground: ['#c9c2b8', '#a39b92'], blades: ['rgba(70,60,55,.3)', 'rgba(255,250,240,.45)'], specks: true, paving: true, dusk: true,
+    water: ['#3f7f95', '#24546a'], bank: '#d9d2c6', canopy: ['#8fd36b', '#3f9a4d', '#1f5f2e'], high: 'rgba(255,245,230,.3)', bevel: ['rgba(255,250,240,.75)', 'rgba(60,50,45,.45)'],
+    tree: 'street', rock: ROCK_GREY, hill: ['#a9d98a', '#6faa55', '#3f6f33'], bush: ['#4f8a3a', '#7cc75a'], air: ['clouds', 'birds'], page: 'city' },
   // Vulkanen: dark basalt with glowing cracks, the water is flowing lava, trees are small
   // smoking volcanoes; embers rise and ash drifts down
   lava: { ground: ['#5f4d48', '#3b2f2c'], blades: ['rgba(25,15,12,.5)', 'rgba(255,170,110,.3)'], specks: true, cracks: true, lava: true,
@@ -2330,29 +2330,6 @@ function drawRoof(g, r, s) {
     g.fillStyle = '#3a2a26'; g.fillRect(cx - w * 0.28, cy - w * 0.28, w * 0.56, w * 0.56);
     g.strokeStyle = 'rgba(255,220,200,.35)'; g.lineWidth = Math.max(1, s * 0.01);
     g.strokeRect(cx - w / 2, cy - w / 2, w, w);
-  }
-  if (theme().xmas) { // Christmas: snow on the roof and a string of coloured lights along its eaves
-    g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-    g.fillStyle = 'rgba(255,255,255,.85)';
-    if (horiz) g.fillRect(x0, (y0 + y1) / 2 - s * 0.05, x1 - x0, s * 0.1);
-    else g.fillRect((x0 + x1) / 2 - s * 0.05, y0, s * 0.1, y1 - y0);
-    const cols = ['#ff3b3b', '#ffd23f', '#3bd16f', '#4aa8ff', '#ff7ad9'];
-    const edges = [];
-    if (!tN) edges.push([x0, y0, x1, y0]);
-    if (!tS) edges.push([x0, y1, x1, y1]);
-    if (!tW) edges.push([x0, y0, x0, y1]);
-    if (!tE) edges.push([x1, y0, x1, y1]);
-    let k = 0;
-    for (const [ax, ay, bx, by] of edges) {
-      const n = Math.max(2, Math.round(Math.hypot(bx - ax, by - ay) / (s * 0.17)));
-      g.strokeStyle = 'rgba(20,20,20,.6)'; g.lineWidth = Math.max(1, s * 0.008);
-      g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
-      for (let i = 0; i <= n; i++) {
-        const t = i / n, x = ax + (bx - ax) * t, y = ay + (by - ay) * t, c = cols[k++ % cols.length];
-        g.globalAlpha = 0.3; g.fillStyle = c; g.beginPath(); g.arc(x, y, s * 0.06, 0, 7); g.fill();
-        g.globalAlpha = 1; g.beginPath(); g.arc(x, y, s * 0.028, 0, 7); g.fill();
-      }
-    }
   }
 }
 

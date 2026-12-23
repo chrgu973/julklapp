@@ -1,61 +1,37 @@
-// Level 42 "Fjälltåget" from chrgu973/trainy, alone, as a Christmas puzzle.
+// Level 71 "Rusningstid" from chrgu973/trainy, alone, as a Christmas puzzle.
 const LEVELS = [{
-  "id": "fjalltaget",
-  "name": "Fjälltåget",
+  "id": "rusningstid",
+  "name": "Rusningstid",
   "tip": "",
   "map": [
-    "A.c.c....TT",
-    ".......c.TT",
-    ".........2B",
-    ".....RTTR|T",
-    "...Y-Y..YYT",
-    "...|.|..||.",
-    "...|.1--41b",
-    "...1------a"
+    "A....#2----e",
+    "....c#1Y-3T#",
+    ".....#T|#|##",
+    "d.Y-Y--Y#1-B",
+    ".....T#|#T##",
+    "..c..##|##T#",
+    "a....T#1---b"
   ],
-  "high": [
-    "....^^^^^..",
-    "....^^^^^..",
-    "....^^^^^..",
-    "...........",
-    "...........",
-    "...........",
-    "...........",
-    "..........."
-  ],
-  "start": "S",
+  "start": "E",
   "goal": "W",
   "train": {
-    "wagons": 2
+    "wagons": 1
   },
   "train2": {
-    "start": "W",
+    "start": "E",
     "goal": "W",
-    "wagons": 3,
-    "load": 1,
-    "delay": 5
+    "wagons": 1
   },
-  "ramps": [
-    {
-      "at": [
-        5,
-        3
-      ],
-      "up": "N"
-    },
-    {
-      "at": [
-        8,
-        3
-      ],
-      "up": "N"
-    }
-  ],
+  "train3": {
+    "start": "E",
+    "goal": "W",
+    "wagons": 1
+  },
   "switches": [
     {
       "at": [
-        3,
-        4
+        2,
+        3
       ],
       "stem": "E",
       "a": "N",
@@ -64,8 +40,18 @@ const LEVELS = [{
     },
     {
       "at": [
-        5,
-        4
+        4,
+        3
+      ],
+      "stem": "E",
+      "a": "W",
+      "b": "N",
+      "merge": true
+    },
+    {
+      "at": [
+        7,
+        3
       ],
       "stem": "W",
       "a": "N",
@@ -73,29 +59,20 @@ const LEVELS = [{
     },
     {
       "at": [
-        8,
-        4
+        7,
+        1
       ],
-      "stem": "E",
-      "a": "N",
-      "b": "S",
-      "merge": true
-    },
-    {
-      "at": [
-        9,
-        4
-      ],
-      "stem": "W",
-      "a": "S",
-      "b": "N"
+      "stem": "S",
+      "a": "E",
+      "b": "W"
     }
   ],
   "inv": {
-    "straight": 12,
-    "curve": 10
+    "straight": 6,
+    "curve": 11,
+    "cross": 2
   },
-  "world": "winter"
+  "world": "city"
 }];
 
 if (typeof module !== "undefined") module.exports = LEVELS;
