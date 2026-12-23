@@ -2,7 +2,7 @@
 const LEVELS = [{
   "id": "fjalltaget",
   "name": "Fjälltåget",
-  "tip": "Det blå tåget är tungt och orkar inte uppför backen. Båda tågen kör genom samma växlar.",
+  "tip": "",
   "map": [
     "A.c.c....TT",
     ".......c.TT",
