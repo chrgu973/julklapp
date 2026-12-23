@@ -846,7 +846,7 @@ function christmasWin(stars) {
   showOverlay({ icon: '🎁', title: 'GOD JUL', stars, text: '', buttons: [{ label: 'Spela igen', alt: true, onClick: () => stopRun() }] });
   $('overlay').classList.add('xmas-win');
   $('ovText').innerHTML = ORDERS.map((t, i) => `<span style="animation-delay:${0.8 + i * 0.9}s">${t}</span>`).join('');
-  $('ovExtra').textContent = stars === 3 ? 'Alla mynt dessutom!' : '';
+  $('ovExtra').textContent = '';
 }
 // field: optional read-only text (e.g. a link to copy); extraCoin: a coin before the extra line
 function showOverlay({ icon, title, stars = null, text, extra = '', extraCoin = false, field = null, buttons }) {
@@ -1470,7 +1470,10 @@ function finishRun() {
     const fresh = Math.max(0, got - before);
     save.coins[L.id] = Math.max(before, got);
     writeSave();
-    christmasWin(stars);
+    if (stars === 3) christmasWin(stars);
+    else showOverlay({ icon: '🪙', title: 'Nästan!', stars,
+      text: `Tågen kom fram, men ni tog bara ${got} av ${levelCoins(L)} mynt. Ta alla mynt för att få julhälsningen!`,
+      buttons: [{ label: 'Försök igen', onClick: () => stopRun() }] });
   } else {
     const dl = r.deliver;
     const msgs = {
