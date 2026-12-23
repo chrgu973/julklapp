@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gör alla glada</title>
+<meta name="claude:search" content="Ett julpussel på en 4 x 4-bräda med glada tomtar och frusna ledsna ansikten. Ett klick vänder rutan och alla i samma rad och kolumn, och man har bara exakt så många klick som behövs. Efter några misslyckanden erbjuds hjälp och svårt läge kan stängas av. Klarar man det visas en julhälsning. Liknar Lights Out och flip-pussel.">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b3b2c;--bg2:#062419;--ink:#fff8ec;--red:#d62828;--gold:#ffc94a;--card:#124d3a;--cell:#0e3f30;--ice:#8ec5ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;min-height:100vh;overflow-x:clip;
+ background:radial-gradient(ellipse at 50% -10%,#1e6b4f 0%,var(--bg) 45%,var(--bg2) 100%) fixed}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+.lights{position:relative;z-index:1;height:46px;overflow:hidden}
+.lights svg{width:100%;height:46px;display:block}
+.bulb{animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+</style>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<style>
+main{position:relative;z-index:1;width:min(100% - 32px,820px);margin:0 auto 48px;display:grid;gap:18px}
+h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(40px,8vw,64px);line-height:1;margin:6px 0 0;text-align:center;color:var(--gold);text-shadow:0 0 18px rgba(255,201,74,.55),0 3px 0 #7a1010}
+p.rule{margin:0 auto;max-width:60ch;text-align:center}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
+@media(max-width:640px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+  <h1>Gör alla tomtar glada</h1>
+  <p class="rule">Ett klick vänder tomten i rutan och alla i samma rad och kolumn. Tina upp alla 16 – men du har bara exakt så många klick som behövs.</p>
+  <div class="wrap">
+
+<style>
+.board{position:relative;background:var(--red);border-radius:22px;padding:22px;box-shadow:0 0 0 4px var(--gold),0 0 40px rgba(255,201,74,.35),0 12px 0 #6b0f0f}
+.board::before,.board::after{content:"";position:absolute;background:var(--gold);z-index:0}
+.board::before{left:calc(50% - 9px);top:0;bottom:0;width:18px}
+.board::after{top:calc(50% - 9px);left:0;right:0;height:18px}
+.bow{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:110px;z-index:3;pointer-events:none}
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid button{aspect-ratio:1;border:0;border-radius:18px;background:var(--cell);padding:6%;cursor:pointer;transition:transform .12s,background .12s;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.grid button:hover{transform:scale(1.05)}
+.grid button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.grid button.hl{background:#1d6a4f}
+.grid svg{width:100%;height:100%;display:block;overflow:visible}
+.grid button.flip svg{animation:pop .35s}
+@keyframes pop{0%{transform:rotateY(90deg) scale(.7)}100%{transform:none}}
+.over{position:absolute;inset:0;border-radius:22px;display:none;place-items:center;text-align:center;padding:20px;z-index:4}
+.over.on{display:grid;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:scale(.9)}}
+.over.win{background:rgba(6,36,25,.94);box-shadow:0 0 0 4px var(--gold)}
+.over.fail{background:rgba(20,40,80,.95)}
+.msg{font-family:"Mountains of Christmas",cursive;font-size:clamp(54px,13vw,96px);line-height:1;color:var(--gold);margin:0 0 6px;text-shadow:0 0 24px rgba(255,201,74,.8),0 4px 0 #7a1010;display:flex;justify-content:center;flex-wrap:wrap;gap:0 .05em}
+.msg span{display:inline-block;animation:drop .6s backwards}
+@keyframes drop{0%{transform:translateY(-60px) rotate(-20deg) scale(.4);opacity:0}70%{transform:translateY(6px)}100%{transform:none;opacity:1}}
+.over h2{font-family:"Mountains of Christmas",cursive;font-size:clamp(34px,7vw,50px);margin:0 0 6px;line-height:1.05}
+.over p{margin:0 0 14px;font-size:18px}
+.orders{margin:6px auto 14px;max-width:32ch;display:grid;gap:8px}
+.orders p{margin:0!important;font-size:clamp(19px,4.5vw,24px)!important;font-weight:700;line-height:1.3;animation:fade .7s backwards}
+.orders p:last-child{font-family:"Mountains of Christmas",cursive;font-size:clamp(26px,6vw,34px)!important;color:var(--gold);margin-top:6px!important}
+.stars{font-size:40px;letter-spacing:6px;color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.over button{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:var(--gold);color:#3a1d00;cursor:pointer}
+.over button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.over button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.confetti{position:absolute;top:-10px;font-size:22px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+</style>
+    <div class="board" id="board">
+      <svg class="bow" viewBox="0 0 110 50" aria-hidden="true"><path d="M55 30 C30 0 0 10 10 30 C18 44 40 38 55 30Z M55 30 C80 0 110 10 100 30 C92 44 70 38 55 30Z" fill="#ffc94a" stroke="#b8860b" stroke-width="2"/><circle cx="55" cy="30" r="10" fill="#e8a91a" stroke="#b8860b" stroke-width="2"/></svg>
+      <div class="grid" id="grid"></div>
+      <div class="over" id="over" role="status" aria-live="polite">
+        <div id="overBody"></div>
+      </div>
+    </div>
+
+<style>
+.side{display:grid;gap:12px}
+.box{background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:inset 0 0 0 2px rgba(255,201,74,.35)}
+.box b{display:block;font-size:42px;line-height:1;color:var(--gold)}
+.box span{font-size:14px}
+.side button{font:inherit;font-weight:700;font-size:17px;min-height:48px;border:0;border-radius:16px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.side button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+#restart{background:var(--red);box-shadow:0 5px 0 #6b0f0f}
+#restart:active{transform:translateY(3px);box-shadow:0 2px 0 #6b0f0f}
+#hard[hidden]{display:none}
+.mode{font-size:14px;margin:0;text-align:center;opacity:.9}
+</style>
+    <div class="side">
+      <div class="box"><b id="clicks">0</b><span id="clicksLabel">klick kvar</span></div>
+      <div class="box"><b id="happy">0</b><span>av 16 glada tomtar</span></div>
+      <div class="box"><b id="best">–</b><span>minsta möjliga klick</span></div>
+      <div class="box"><b id="fails">0</b><span>misslyckade försök</span></div>
+      <button id="restart">Nytt bräde</button>
+      <button id="hard" hidden>Svårt läge: av</button>
+      <button id="sound" aria-pressed="true">Julmusik: på</button>
+      <p class="mode" id="mode">Svårt läge</p>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const N=4,HELP_EVERY=5,MESSAGE='GOD JUL',ORDERS=['Den 29 december, 16:30, ska ni vara redo.','Finkläder på.','Avvakta vidare order.'];
+const $=i=>document.getElementById(i),grid=$('grid');
+let s={b:[],start:[],c:0,opt:0,won:false,lost:false,hard:true,fails:0,helpTaken:false,sound:true};
+
+/* julgirlang */
+{
+  const n=18,cols=['#ff3b3b','#ffd23f','#3bd16f','#4aa8ff','#ff7ad9'];
+  let b='';
+  for(let i=0;i<n;i++){
+    {const bx=(i+.5)/n*1000,by=26;b+=`<g class="bulb" style="animation-delay:${(i%5)*.3}s"><rect x="${bx-4}" y="${by-6}" width="8" height="7" fill="#333"/><ellipse cx="${bx}" cy="${by+8}" rx="7" ry="11" fill="${cols[i%5]}"/><ellipse cx="${bx}" cy="${by+8}" rx="16" ry="18" fill="${cols[i%5]}" opacity=".25"/></g>`}}
+  $('lights').innerHTML=`<svg viewBox="0 0 1000 46" preserveAspectRatio="none"><path d="M0 14 Q250 34 500 14 T1000 14" stroke="#1a1a1a" stroke-width="3" fill="none"/>${b}</svg>`;
+}
+
+/* tomtar */
+const face=h=>h
+ ?`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="62" r="33" fill="#ffd27a" stroke="#5a2d00" stroke-width="3"/><circle cx="33" cy="70" r="6" fill="#ff8a8a" opacity=".8"/><circle cx="67" cy="70" r="6" fill="#ff8a8a" opacity=".8"/><circle cx="39" cy="60" r="4.5" fill="#2b1500"/><circle cx="61" cy="60" r="4.5" fill="#2b1500"/><path d="M34 72 Q50 90 66 72" fill="none" stroke="#2b1500" stroke-width="5" stroke-linecap="round"/><path d="M18 42 C26 10 64 0 88 16 L76 26 C60 20 46 24 82 42 Z" fill="#d62828" stroke="#7a1010" stroke-width="2"/><rect x="14" y="36" width="72" height="13" rx="6.5" fill="#fff"/><circle cx="88" cy="16" r="8" fill="#fff"/></svg>`
+ :`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="60" r="33" fill="#8ec5ff" stroke="#1d3d6b" stroke-width="3"/><path d="M17 50 Q20 22 50 24 Q80 22 83 50 Q74 40 66 47 Q58 36 50 46 Q42 36 34 47 Q26 40 17 50Z" fill="#fff"/><circle cx="39" cy="60" r="4.5" fill="#12284a"/><circle cx="61" cy="60" r="4.5" fill="#12284a"/><path d="M36 80 Q50 66 64 80" fill="none" stroke="#12284a" stroke-width="5" stroke-linecap="round"/><path d="M67 64 q5 9 0 13 q-5 -4 0 -13z" fill="#dff1ff" stroke="#1d3d6b" stroke-width="1.5"/><path d="M30 92 l3 8 3 -8z M46 93 l3 9 3 -9z M62 92 l3 8 3 -8z" fill="#dff1ff"/></svg>`;
+
+/* lösning: x = R_i + C_j + s_ij (mod 2), unik för jämnt N */
+function optimal(b){
+  const sad=b.map(r=>r.map(v=>v?0:1)),R=sad.map(r=>r.reduce((a,v)=>a+v,0)),C=[...Array(N)].map((_,j)=>sad.reduce((a,r)=>a+r[j],0));
+  let n=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)n+=(R[i]+C[j]+sad[i][j])%2;return n;
+}
+const copy=b=>b.map(r=>[...r]);
+function startFrom(b){Object.assign(s,{b:copy(b),start:copy(b),c:0,opt:optimal(b),won:false,lost:false});render()}
+function newGame(){let b;do{b=[...Array(N)].map(()=>[...Array(N)].map(()=>Math.random()<.5))}while(b.flat().every(Boolean));startFrom(b)}
+
+function overlay(){
+  const o=$('over'),body=$('overBody');
+  o.className='over';
+  if(s.won){
+    o.classList.add('on','win');
+    const extra=s.c-s.opt,st=extra<=0?3:extra<=4?2:1;
+    body.innerHTML=`<div class="msg" aria-label="${MESSAGE}">${[...MESSAGE].map((ch,i)=>ch===' '?'<span style="width:.35em"></span>':`<span style="animation-delay:${i*.12}s">${ch}</span>`).join('')}</div>
+      <div class="orders">${ORDERS.map((t,i)=>`<p style="animation-delay:${1.2+i*.9}s">${t}</p>`).join('')}</div>
+      <div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
+      <p>${s.hard?`Klarat i svårt läge på ${s.c} klick!`:extra<=0?`Perfekt – ${s.c} klick, minsta möjliga.`:`${s.c} klick. Bästa möjliga var ${s.opt}.`}</p>
+      <div class="btns"><button id="again">Spela igen</button></div>`;
+    $('again').onclick=newGame;
+  }else if(s.lost){
+    o.classList.add('on','fail');
+    const ask=!s.helpTaken&&s.fails%HELP_EVERY===0;
+    body.innerHTML=ask
+      ?`<h2>Brrr, tomtarna fryser</h2><p>${s.fails} misslyckade försök. Vill du ha lite hjälp? Då stängs svårt läge av och du får klicka hur många gånger du vill.</p>
+        <div class="btns"><button id="yes">Ja tack</button><button id="no" class="alt">Nej, jag klarar det</button></div>`
+      :`<h2>Klicken tog slut</h2><p>Brädet gick att lösa på ${s.opt} klick.</p><div class="btns"><button id="again">Spela igen</button></div>`;
+    if(ask){
+      $('yes').onclick=()=>{s.helpTaken=true;s.hard=false;startFrom(s.start)};
+      $('no').onclick=newGame;
+    }else $('again').onclick=newGame;
+  }
+}
+
+function render(changed){
+  grid.innerHTML=s.b.flat().map((h,k)=>`<button data-k="${k}" aria-label="Rad ${Math.floor(k/N)+1}, kolumn ${k%N+1}: ${h?'glad':'ledsen'}" class="${changed&&changed.has(k)?'flip':''}">${face(h)}</button>`).join('');
+  $('clicks').textContent=s.hard?Math.max(s.opt-s.c,0):s.c;
+  $('clicksLabel').textContent=s.hard?'klick kvar':'klick';
+  $('happy').textContent=s.b.flat().filter(Boolean).length;
+  $('best').textContent=s.opt;
+  $('fails').textContent=s.fails;
+  const hb=$('hard');hb.hidden=!s.helpTaken;hb.textContent='Svårt läge: '+(s.hard?'på':'av');
+  $('mode').textContent=s.hard?'Svårt läge – bara exakt rätt antal klick':'Lätt läge – klicka hur mycket du vill';
+  const sb=$('sound');sb.textContent='Julmusik: '+(s.sound?'på':'av');sb.setAttribute('aria-pressed',s.sound?'true':'false');
+  overlay();
+  window.claude?.hot?.snapshot?.(()=>s);
+}
+
+/* Bjällerklang (folkmelodi, 1857) */
+let ac;
+function jingle(){
+  if(!s.sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const E=659,G=784,C=523,D=587,F=698,n=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+    let t=ac.currentTime+.05;const q=.2;
+    for(const [f,d] of n){
+      const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*q*.95);
+      o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*q);
+      const b=ac.createOscillator(),bg=ac.createGain();b.type='sine';b.frequency.value=f*4;bg.gain.setValueAtTime(.04,t);bg.gain.exponentialRampToValueAtTime(.001,t+.12);b.connect(bg).connect(ac.destination);b.start(t);b.stop(t+.15);
+      t+=d*q;
+    }
+  }catch(e){}
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const board=$('board'),sym=['★','❄','✦','★','❄'],col=['#ffc94a','#fff','#ff3b3b','#3bd16f','#ffd23f'];
+  for(let i=0;i<60;i++){
+    const e=document.createElement('span');e.className='confetti';e.textContent=sym[i%5];
+    e.style.left=Math.random()*100+'%';e.style.color=col[i%5];e.style.fontSize=(14+Math.random()*20)+'px';
+    e.style.animationDuration=(1.8+Math.random()*1.8)+'s';e.style.animationDelay=Math.random()*.8+'s';
+    board.appendChild(e);setTimeout(()=>e.remove(),4500);
+  }
+}
+
+grid.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn||s.won||s.lost)return;
+  const k=+btn.dataset.k,r=Math.floor(k/N),c=k%N,ch=new Set();
+  for(let i=0;i<N;i++){s.b[r][i]=!s.b[r][i];ch.add(r*N+i)}
+  for(let i=0;i<N;i++)if(i!==r){s.b[i][c]=!s.b[i][c];ch.add(i*N+c)}
+  s.c++;
+  if(s.b.flat().every(Boolean)){s.won=true;jingle();confetti()}
+  else if(s.hard&&s.c>=s.opt){s.lost=true;s.fails++}
+  render(ch);
+  if(!s.won&&!s.lost)grid.querySelector(`[data-k="${k}"]`)?.focus();
+});
+const hl=k=>grid.querySelectorAll('button').forEach(b=>{const q=+b.dataset.k;b.classList.toggle('hl',k>=0&&(Math.floor(q/N)===Math.floor(k/N)||q%N===k%N))});
+grid.addEventListener('pointerover',e=>{const b=e.target.closest('button');hl(b?+b.dataset.k:-1)});
+grid.addEventListener('pointerleave',()=>hl(-1));
+$('restart').addEventListener('click',newGame);
+$('hard').addEventListener('click',()=>{s.hard=!s.hard;newGame()});
+$('sound').addEventListener('click',()=>{s.sound=!s.sound;render()});
+
+/* snö */
+{
+  const cv=$('snow'),cx=cv.getContext&&cv.getContext('2d');let W,H,fl=[];
+  if(cx){
+  const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;fl=[...Array(Math.round(W*H/9000))].map(()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.2,p:Math.random()*6}))};
+  size();addEventListener('resize',size);
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const draw=()=>{cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';
+    for(const f of fl){if(!still){f.y+=f.v;f.p+=.02;f.x+=Math.sin(f.p)*.5;if(f.y>H){f.y=-5;f.x=Math.random()*W}}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
+    if(!still)requestAnimationFrame(draw)};
+  draw();}
+}
+
+const start=d=>{
+  if(d&&Array.isArray(d.b)&&d.b.length===N&&'fails' in d){s=Object.assign(s,d);if(!s.start||!s.start.length)s.start=copy(s.b);render()}
+  else newGame();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
